@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roteiros · Viva Distribuidora × Aqui MKT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black:     #000000;
+      --white:     #FFFFFF;
+      --off:       #F4F4F6;
+      --muted:     #666666;
+      --bdr:       rgba(0,0,0,.08);
+      --sf:        -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --mont:      "Montserrat", var(--sf);
+
+      --brand:     #c026d3;
+      --brand-bg:  rgba(192,38,211,.06);
+      --brand-bdr: rgba(192,38,211,.20);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #F4F4F6; color: var(--black); font-family: var(--sf); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 3px; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      height: 54px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem; background: rgba(255,255,255,.97); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--bdr);
+    }
+    .nav-logo { font-family: var(--mont); font-weight: 900; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-logo em { opacity: .25; font-style: normal; margin: 0 .4rem; }
+    .nav-count { font-family: var(--mont); font-weight: 700; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: rgba(0,0,0,.4); background: rgba(0,0,0,.05); padding: .3rem .9rem; border-radius: 100px; }
+
+    .progress-bar { position: fixed; top: 54px; left: 0; right: 0; height: 2px; z-index: 99; background: rgba(0,0,0,.05); }
+    .progress-fill { height: 100%; background: var(--brand); width: 0%; transition: width .1s; }
+
+    .hero { padding: 6rem 2rem 4rem; max-width: 860px; margin: 0 auto; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-family: var(--mont); font-size: 10px; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--brand); border: 1.5px solid var(--brand-bdr);
+      border-radius: 100px; padding: .4rem 1.1rem; margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-family: var(--sf); font-weight: 800;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: .92; letter-spacing: -.04em; color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+    .hero p { font-size: 1.1rem; color: var(--muted); max-width: 560px; line-height: 1.75; }
+    .hero-divider { width: 100%; height: 1px; background: var(--bdr); margin: 3rem 0; }
+
+    .scripts { max-width: 860px; margin: 0 auto; padding: 0 2rem 6rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .sc-card {
+      background: var(--white); border: 1px solid var(--bdr);
+      border-radius: 24px; overflow: hidden;
+    }
+    .sc-head {
+      padding: 1.3rem 1.8rem; border-bottom: 1px solid var(--bdr);
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .sc-num {
+      flex-shrink: 0; width: 36px; height: 36px;
+      background: var(--brand-bg); border: 1px solid var(--brand-bdr);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-family: var(--mont); font-weight: 900; font-size: 11px; color: var(--brand);
+    }
+    .sc-meta { display: flex; flex-direction: column; gap: .15rem; }
+    .sc-title { font-family: var(--sf); font-weight: 700; font-size: 1rem; color: var(--black); line-height: 1.3; }
+    .sc-sub { font-family: var(--mont); font-size: 9.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+    .sc-body { padding: 1.5rem 1.8rem; display: flex; flex-direction: column; gap: .75rem; }
+    .sc-line { font-size: 1rem; line-height: 1.8; color: var(--black); }
+    .sc-stage { font-size: .95rem; font-style: italic; color: var(--muted); line-height: 1.7; }
+
+    .series-header { display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+    .series-line { flex: 1; height: 1px; background: var(--bdr); }
+    .series-label {
+      font-family: var(--mont); font-weight: 900; font-size: 10px;
+      letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+      padding: .4rem 1rem; border-radius: 100px; border: 1.5px solid;
+      color: var(--brand); border-color: var(--brand-bdr); background: var(--brand-bg);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 5rem 1.2rem 3rem; }
+      .scripts { padding-left: 1.2rem; padding-right: 1.2rem; }
+      .sc-head, .sc-body { padding-left: 1.2rem; padding-right: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Viva Distribuidora <em>×</em> Aqui MKT</div>
+  <div class="nav-count">5 roteiros</div>
+</nav>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="hero">
+  <div class="hero-eyebrow">Roteiros de Gravação</div>
+  <h1>Conteúdo<br>para gravar.</h1>
+  <p>Roteiros prontos para a Viva Distribuidora.</p>
+  <div class="hero-divider"></div>
+</div>
+
+<div class="scripts">
+
+  <div class="series-header">
+    <div class="series-line"></div>
+    <div class="series-label">Viva Distribuidora · Dezembro 2026</div>
+    <div class="series-line"></div>
+  </div>
+
+  <!-- ROTEIRO 01 -->
+  <div class="sc-card" id="rot-01">
+    <div class="sc-head">
+      <div class="sc-num">01</div>
+      <div class="sc-meta">
+        <div class="sc-title">Quanto custa montar uma festa pra 30 pessoas?</div>
+        <div class="sc-sub">Reels · Viva Distribuidora · Curiosidade de preço</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-stage">Gancho — apresentadora na câmera:</div>
+      <div class="sc-line">"Você acha que festa em casa sai caro? Olha isso."</div>
+
+      <div class="sc-stage">Sequência de itens — andar pela loja pegando cada produto. Texto na tela com o nome e o preço a cada corte:</div>
+      <div class="sc-line">Copo descartável 50 unidades — R$ XX</div>
+      <div class="sc-line">Prato descartável 10 unidades — R$ XX</div>
+      <div class="sc-line">Guardanapo pacote — R$ XX</div>
+      <div class="sc-line">Kit balão 50 unidades — R$ XX</div>
+      <div class="sc-line">Vela de aniversário — R$ XX</div>
+      <div class="sc-line">Toalha de mesa — R$ XX</div>
+
+      <div class="sc-stage">Final — apresentadora na câmera, mostrando tudo na mão ou numa cestinha:</div>
+      <div class="sc-line">"Total: R$ XX. Festa completa pra 30 pessoas, tudo aqui na Viva Distribuidora."</div>
+
+      <div class="sc-stage">Texto na tela no final:</div>
+      <div class="sc-line">COMENTA FESTA 🎉</div>
+
+      <div class="sc-stage">CTA falado:</div>
+      <div class="sc-line">"Comenta FESTA que eu te mando a lista completa com todos os itens."</div>
+    </div>
+  </div>
+
+  <!-- ROTEIRO 02 -->
+  <div class="sc-card" id="rot-02">
+    <div class="sc-head">
+      <div class="sc-num">02</div>
+      <div class="sc-meta">
+        <div class="sc-title">A cor do seu balão revela que tipo de festeira você é</div>
+        <div class="sc-sub">Reels · Viva Distribuidora · Engajamento / Identificação</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-stage">Gancho — apresentadora segurando 4 balões de cores diferentes:</div>
+      <div class="sc-line">"Escolhe uma cor de balão que eu te falo que tipo de festeira você é."</div>
+
+      <div class="sc-stage">Corte 1 — apresentadora segurando o balão rosa:</div>
+      <div class="sc-line">"Rosa: você é a festeira romântica, que capricha em cada detalhe da decoração e chora emocionada no final de tudo."</div>
+
+      <div class="sc-stage">Corte 2 — balão vermelho:</div>
+      <div class="sc-line">"Vermelho: você é a festeira animada, que começa a dançar antes da música tocar e é a última a ir embora."</div>
+
+      <div class="sc-stage">Corte 3 — balão azul:</div>
+      <div class="sc-line">"Azul: você é a festeira organizada, que tem planilha de convidado, lista de compras e ainda chega cedo pra ajudar a montar."</div>
+
+      <div class="sc-stage">Corte 4 — balão verde:</div>
+      <div class="sc-line">"Verde: você é a festeira criativa, que improvisa qualquer coisa de última hora e ainda fica mais bonito do que o planejado."</div>
+
+      <div class="sc-stage">Final — apresentadora com os 4 balões juntos:</div>
+      <div class="sc-line">"Independente da sua cor, aqui na Viva a gente tem tudo pra sua festa ficar perfeita."</div>
+
+      <div class="sc-stage">CTA falado:</div>
+      <div class="sc-line">"Comenta aqui a sua cor e marca aquela amiga que é a festeira oficial."</div>
+    </div>
+  </div>
+
+  <!-- ROTEIRO 03 -->
+  <div class="sc-card" id="rot-03">
+    <div class="sc-head">
+      <div class="sc-num">03</div>
+      <div class="sc-meta">
+        <div class="sc-title">POV: você ficou responsável pela confraternização da empresa</div>
+        <div class="sc-sub">Reels · Viva Distribuidora · Humor de identificação</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-stage">Texto na tela — abertura antes de qualquer fala:</div>
+      <div class="sc-line">POV: SOBROU PRA VOCÊ ORGANIZAR A CONFRATERNIZAÇÃO</div>
+
+      <div class="sc-stage">Sequência de compras — apresentadora andando rápido pela loja com uma lista na mão, pegando item por item. Cada item aparece riscado na tela:</div>
+      <div class="sc-line">Kit churrasco ✓</div>
+      <div class="sc-line">Copo e prato descartável ✓</div>
+      <div class="sc-line">Carvão ✓</div>
+      <div class="sc-line">Gelo seco ✓</div>
+      <div class="sc-line">Guardanapo extra ✓</div>
+      <div class="sc-line">Saco de lixo ✓</div>
+      <div class="sc-line">Lembrancinha de fim de ano ✓</div>
+
+      <div class="sc-stage">Final — apresentadora virando pra câmera com tudo no carrinho:</div>
+      <div class="sc-line">"Tudo resolvido em uma visita só. Viva Distribuidora, tudo pra sua confraternização de fim de ano."</div>
+
+      <div class="sc-stage">CTA falado:</div>
+      <div class="sc-line">"Marca aqui o colega que sempre sobra pra organizar tudo."</div>
+    </div>
+  </div>
+
+  <!-- ROTEIRO 04 -->
+  <div class="sc-card" id="rot-04">
+    <div class="sc-head">
+      <div class="sc-num">04</div>
+      <div class="sc-meta">
+        <div class="sc-title">Mesa de Natal montada só com itens da loja</div>
+        <div class="sc-sub">Reels · Viva Distribuidora · Antes e depois</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-stage">Gancho — apresentadora ao lado da mesa vazia:</div>
+      <div class="sc-line">"Essa mesa de Natal foi montada só com coisas daqui. Olha o antes."</div>
+
+      <div class="sc-stage">Corte seco na batida da música — mesa posta completa. Câmera girando ao redor da mesa mostrando todos os itens.</div>
+
+      <div class="sc-stage">Apresentadora apontando para cada item:</div>
+      <div class="sc-line">"Toalha de mesa, pratos, copos, guardanapos, enfeites de Natal, velas, porta-guardanapo... tudo aqui na Viva."</div>
+
+      <div class="sc-stage">Texto na tela com os itens aparecendo um a um na edição.</div>
+
+      <div class="sc-stage">Final — apresentadora na câmera:</div>
+      <div class="sc-line">"Salva esse vídeo pra montar a sua e chama no WhatsApp que a gente já separa todos os itens pra você."</div>
+
+      <div class="sc-stage">CTA na tela:</div>
+      <div class="sc-line">SALVA E CHAMA NO WHATSAPP 📲</div>
+    </div>
+  </div>
+
+  <!-- ROTEIRO 05 -->
+  <div class="sc-card" id="rot-05">
+    <div class="sc-head">
+      <div class="sc-num">05</div>
+      <div class="sc-meta">
+        <div class="sc-title">3 coisas que todo mundo esquece na festa</div>
+        <div class="sc-sub">Reels · Viva Distribuidora · Lista de dor</div>
+      </div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-stage">Gancho — apresentadora na câmera:</div>
+      <div class="sc-line">"Você lembrou de tudo pra festa? Aposto que esqueceu pelo menos uma dessas 3."</div>
+
+      <div class="sc-stage">Corte 1 — apresentadora mostrando o item na mão:</div>
+      <div class="sc-line">"Número um: vela e fósforo. A mais famosa de todas. O bolo chegou, apagou a luz e... ninguém tem fósforo."</div>
+
+      <div class="sc-stage">Corte 2:</div>
+      <div class="sc-line">"Número dois: guardanapo extra. Sempre acaba na hora do bolo. Sempre."</div>
+
+      <div class="sc-stage">Corte 3:</div>
+      <div class="sc-line">"Número três: saco de lixo e prato reserva. Ninguém conta certinho os convidados na hora de comprar."</div>
+
+      <div class="sc-stage">Final — apresentadora na câmera:</div>
+      <div class="sc-line">"Tudo isso você encontra aqui na Viva Distribuidora. Vem antes da festa pra não passar aperto na hora H."</div>
+
+      <div class="sc-stage">CTA falado:</div>
+      <div class="sc-line">"Comenta FESTA que eu te mando o checklist completo da festa sem estresse."</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div style="border-top: 1px solid var(--bdr); padding: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 860px; margin: 0 auto;">
+    <div style="font-family: var(--mont); font-weight: 900; font-size: 1rem; color: var(--muted);">Aqui MKT</div>
+    <div style="font-size: .8rem; color: rgba(0,0,0,.3); font-family: var(--mont); letter-spacing: .06em; text-transform: uppercase;">Viva Distribuidora · Dezembro 2026</div>
+  </div>
+</footer>
+
+<script>
+  const fill = document.getElementById('progressFill');
+  window.addEventListener('scroll', function() {
+    const total = document.body.scrollHeight - window.innerHeight;
+    fill.style.width = ((window.scrollY / total) * 100) + '%';
+  });
+</script>
+</body>
+</html>
